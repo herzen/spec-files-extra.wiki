@@ -1,11 +1,9 @@
-# How to build and install gcc 4.9 on Solaris 11.3
-
 1. Get a S11.3 IPS repo.  (This is not strictly required, since you can use the
 official Oracle repo via http, but having it locally speeds things up and
 reduces bandwidth.  And even if you don't expect to install many packages once
 you are at 11.3, you need to access a repo to install local zones.
 
-Install gcc-4.8 if it is not already installed  (This will be used to build 4.9.)
+Install gcc-4.8 if it is not already installed.  (This will be used to build 4.9.)
 
 2. Clone solaris-userland~gate
 
@@ -115,7 +113,7 @@ system/library/gcc/gcc-runtime (nightly)          4.9.3-5.12.0.0.0.90.0      ---
 
 To take the first case, the present line referring to it is the following:
 
-depend facet.version-lock.developer/gcc=true fmri=developer/gcc@4.8.2-0.175.3.0.0.30.0 type=incorporate
+`depend facet.version-lock.developer/gcc=true fmri=developer/gcc@4.8.2-0.175.3.0.0.30.0 type=incorporate`
 
 We want to change this to
 
