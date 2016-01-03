@@ -9,16 +9,15 @@ gcc-4.8 if it is not already installed.  (This will be used to build 4.9.)
   `hg clone http://hg.java.net/hg/solaris-userland~gate`
 
 3. Install Oracle Solaris Studio 12.4.  (The userland setup script assumes it is
-   installed.  You need to register to download it.)  The following step assumes
-   it gets installed in /opt/solarisstudio12.4.
+   installed.  You need to register to download it.)  As root, create a symbolic
+   link that the setup script expects to find.  (The following commands assume
+   that Studio gets installed in /opt/solarisstudio12.4.)
 
-   As root, create a symbolic link that the setup script expects to find.
-
-```
-   mkdir -p /ws/on12-tools/SUNWspro
-   cd /ws/on12-tools/SUNWspro
-   ln -s ../../../opt/solarisstudio12.4
-```
+  ```
+  mkdir -p /ws/on12-tools/SUNWspro
+  cd /ws/on12-tools/SUNWspro
+  ln -s ../../../opt/solarisstudio12.4
+  ```
 
 4. Run `gmake setup` in the "components" directory, after doing
 
@@ -31,7 +30,7 @@ gcc-4.8 if it is not already installed.  (This will be used to build 4.9.)
 6. Add the repository that was created by the setup script as one of your
 publishers.
 
-`pkg set-publisher -p file:///export/home/av/code/oracle/solaris-userland~gate/i386/repo/`
+  `pkg set-publisher -p file:///export/home/av/code/oracle/solaris-userland~gate/i386/repo/`
 
 7. Install the newly created package.
 
