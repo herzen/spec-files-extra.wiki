@@ -1,16 +1,18 @@
 1. Get a S11.3 IPS repo.  (This is not strictly required, since you can use the
 official Oracle repo via http, but having it locally speeds things up and
 reduces bandwidth.  And even if you don't expect to install many packages once
-you are at 11.3, you need to access a repo to install local zones.
+you are at 11.3, you need to access a repo to install local zones.  Install
+gcc-4.8 if it is not already installed.  (This will be used to build 4.9.)
 
-Install gcc-4.8 if it is not already installed.  (This will be used to build 4.9.)
+2. Clone Solaris userland gate:
 
-2. Clone solaris-userland~gate
+  `hg clone http://hg.java.net/hg/solaris-userland~gate`
 
-3. Install Oracle Solaris Studio 12.4.  The following step assumes it gets
-   installed in /opt/solarisstudio12.4
+3. Install Oracle Solaris Studio 12.4.  (The userland setup script assumes it is
+   installed.  You need to register to download it.)  The following step assumes
+   it gets installed in /opt/solarisstudio12.4.
 
-4. As root:
+   As root, create a symbolic link that the setup script expects to find.
 
 ```
    mkdir -p /ws/on12-tools/SUNWspro
@@ -18,23 +20,23 @@ Install gcc-4.8 if it is not already installed.  (This will be used to build 4.9
    ln -s ../../../opt/solarisstudio12.4
 ```
 
-3 Run "gmake setup" in the "components" directory, after doing
+4. Run `gmake setup` in the "components" directory, after doing
 
-`export CANONICAL_REPO=file:///var/share/pkg/repositories/sol-11_3/`
+  `export CANONICAL_REPO=file:///var/share/pkg/repositories/sol-11_3/`
 
-or whatever.
+  or whatever.
 
-4. Run `pkg publish` in components/gcc4.
+5. Run `pkg publish` in components/gcc4.
 
-5. 
+6. Add the repository that was created by the setup script as one of your
+publishers.
 
-```
-pkg set-publisher -p \
-   file:///export/home/av/code/oracle/solaris-userland~gate/i386/repo/
-```
+`pkg set-publisher -p file:///export/home/av/code/oracle/solaris-userland~gate/i386/repo/`
 
-DIGRESSION.  At this stage we run into a problem.  `pkg install gcc-49` will be
-rejected, because that ultimately depends on gcc-c-runtime (nightly), which
+7. Install the newly created package.
+
+**Digression.** At this stage we run into a problem.  `pkg install gcc-49` will
+be rejected, because that ultimately depends on gcc-c-runtime (nightly), which
 conflicts with the gcc-c-runtime from our sticky publisher 'solaris'. To boot,
 installed incorporation `consolidation/userland/userland-incorporation` also
 excludes the gcc-c-runtime we have just built and published.
