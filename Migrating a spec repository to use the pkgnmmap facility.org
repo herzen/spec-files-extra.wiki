@@ -1,12 +1,27 @@
+The purpose of adding the pkgnmmap (package name mapping) facility to pkgbuild
+is to place all specifications as to what packages particular distributions
+provide corresponding to SFE packages in one easily maintained file. This Wiki
+page describes how to migrate a spec files repository which uses /package name
+macros/ to specify what packages each distribution provides to satisfy SFE
+package dependencies to the use of the pkgnmmap facility for this purpose.
+
+The procedure is to (1) assemble a list of all package name macros referred to
+in specs; (2) on each distribution, run those ~(Build)Requires~ through pkgbuild
+to determine what result each package name macro produces (what package each
+package name macro maps into for each distribution); (3) create a yaml file
+which represents this information in a transparent and easily maintainable
+form; (4) remove ~%pnm_requires_<name>~ and ~%pnm_buildrequires_<name>~ from all
+specs in the repositiory, just keeping ~<name>~.
+
 * Scripts
   - get-pn-symbols.pl :: Get list of all package name macros referred to by
-       BuildRequires in all SFE specs, removing the leading "pnm_buildrequires_"
-       from the symbols.
+       (Build)Requires in all SFE specs, removing the leading
+       "pnm_buildrequires_" from the symbols.
   - wrap-pkg-names.pl :: make list of package name macros suitable for use by
        print-pnm-values.pl.
   - print-pnm-values.pl :: Prints a list of the values that the arguments given
-       to BuildRequires in spec files evaluates to (calls internal code in
-       spectool.pl).
+       to (Build)Requires in spec files evaluate to (calls internal code in
+       spectool.pl; does not do any parsing itself).
   - print-csv-mapping.pl :: Read files, each containing package names for a
        given distribution, and merge the same line from each file into one file
        with comma-separated columns.
@@ -14,6 +29,7 @@
        containing mappings from package name macros to actual packages
        specific to a given distribution.
   - mod-pnms-in-specs.pl :: Modify specs to use the package name map facility.
+
 * Procedure
   1. Run get-pn-symbols to get a file containing a list of all package name
      macros currently used by SFE.
