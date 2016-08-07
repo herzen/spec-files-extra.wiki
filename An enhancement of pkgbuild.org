@@ -1,0 +1,57 @@
+The ~sfe~ branch in the unofficial pkgbuild git repository contains two
+enhancements to the latest official release of pkgbuild.
+1. Required packages that are available in an IPS repository but are not
+   installed are automatically installed if the ~--autodeps~ option is given to
+   ~pkgtool~.
+2. A facility is provided centralizing specifications of what packages each
+   distribution supported by Spec Files Extra provides which correspond to
+   packages specified as dependencies in spec files into one easily maintainable
+   file. 
+
+* Automatically installing IPS packages
+A package build system not being able to automatically install dependencies should be
+viewed as a bug. This is especially the case if the build system contains an
+option with a name like ~--autodeps~. And pkgbuild documentation in effect
+recognizes this to be a bug. 
+
+
+
+To add dependencies automatically, use:
+
+pkgtool build --download SFEfoo.spec --autodeps
+
+Note: --autodeps is not completely fool-proof. You may need to install packages
+from the OS and/or find some spec files by grepping in the repository
+
+http://pkgbuild.sourceforge.net/spec-files-extra/
+https://wiki.openindiana.org/oi/SFE
+
+The functionality was implemented with this commit, which contains about 25
+lines of code.
+
+* The package name mapping facility
+
+** Extensibility
+
+** The current state of mapping.yaml
+
+The file was created based on _this commit_. (_Here_ is a table which shows the
+sstate of the include/packagename* files at that point.)After that, it was edited to
+correct apparent errors in the database, and to use as many packages provided by
+OI hipster as possible. To integrate SFE more tightly with OI hipster, the
+standard build environment has been _changed_ to make gcc the default compiler
+on hipster.)
+
+
+* How these two enhancements work together
+
+If a distribution provides a package which SFE has a spec for, one can specify
+this in mapping.yaml, so that when a spec requires this package, pkgtool will
+install the distribution-provided package automatically, instead of building the
+packeg from the SFE spec.
+
+* Current state of the project
+
+Typing ~pkgtool build --install --autodeps encumbered SFEmpv.spec~ will build
+mpv and install its depedencies, or build SFE packages to satisfy dependencies
+(ffmpeg and x264).
