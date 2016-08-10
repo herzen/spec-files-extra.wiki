@@ -1,57 +1,60 @@
-The ~sfe~ branch in the unofficial pkgbuild git repository contains two
+The ~sfe~ branch of the unofficial [[https://github.com/herzen/pkgbuild/tree/sfe][pkgbuild git repository]] contains two
 enhancements to the latest official release of pkgbuild.
-1. Required packages that are available in an IPS repository but are not
-   installed are automatically installed if the ~--autodeps~ option is given to
-   ~pkgtool~.
-2. A facility is provided centralizing specifications of what packages each
-   distribution supported by Spec Files Extra provides which correspond to
-   packages specified as dependencies in spec files into one easily maintainable
-   file. 
+1. Required packages that are available in an IPS repository but not installed
+   are automatically installed if the ~--autodeps~ option is given to ~pkgtool~.
+2. Distribution-specific packages which satisfy dependencies specified in spec
+   files are declared in one easily maintained file written in [[https://en.wikipedia.org/wiki/YAML][YAML]].
 
 * Automatically installing IPS packages
-A package build system not being able to automatically install dependencies should be
-viewed as a bug. This is especially the case if the build system contains an
-option with a name like ~--autodeps~. And pkgbuild documentation in effect
-recognizes this to be a bug. 
 
+A package build system not being able to automatically install dependencies
+should be viewed as a bug. This is especially the case if the build system
+contains an option with a name like ~--autodeps~. And [[http://pkgbuild.sourceforge.net/spec-files-extra/][pkgbuild]] [[https://wiki.openindiana.org/oi/SFE][documentation]]
+recognizes this to be a bug:
 
-
+#+BEGIN_QUOTE
 To add dependencies automatically, use:
 
 pkgtool build --download SFEfoo.spec --autodeps
 
 Note: --autodeps is not completely fool-proof. You may need to install packages
 from the OS and/or find some spec files by grepping in the repository
+#+END_QUOTE
 
-http://pkgbuild.sourceforge.net/spec-files-extra/
-https://wiki.openindiana.org/oi/SFE
-
-The functionality was implemented with this commit, which contains about 25
+The functionality was implemented with [[https://github.com/herzen/pkgbuild/commit/a1361ce86d0df12bb6cbee21e704374e4dfd102e][this commit]], which contains about 25
 lines of code.
 
 * The package name mapping facility
 
-** Extensibility
+This facility was implemented with [[https://github.com/herzen/pkgbuild/commit/d1b4777517d30a25108c380ed29127856f1c680a][this commit]]. This modification to pkgbuild
+allows the information contained in packagenamemacros include files by means of
+pkgbuild ~%define~ statements to be expressed much more concisely and
+transparently in a single file. The format of the file is described [[https://github.com/herzen/spec-files-extra/wiki/The-package-name-mapping-file][here]]. The
+files ~packagename*~ and ~osdistro*~ currently total 15943 lines; ~mapping.yaml~
+is currently at 528 lines. That is a reduction in code size by a factor of 30.
 
 ** The current state of mapping.yaml
 
-The file was created based on _this commit_. (_Here_ is a table which shows the
-sstate of the include/packagename* files at that point.)After that, it was edited to
-correct apparent errors in the database, and to use as many packages provided by
-OI hipster as possible. To integrate SFE more tightly with OI hipster, the
-standard build environment has been _changed_ to make gcc the default compiler
-on hipster.)
+The file was created based on [[https://github.com/herzen/spec-files-extra/commit/a7a9ed2d6ec2b829632aa9e0109aa5d4fa1520a2][this commit to SFE]]. ([[http://herzen.freeshell.org/sfe/mapping.html][Here]] is a table which shows
+the state of the ~include/packagename*~ files at that point.) After that, it was
+edited to correct apparent errors in the database, and to use as many packages
+provided by OI hipster as possible. To integrate SFE more tightly with OI
+hipster, the standard build environment has been [[https://github.com/herzen/sfe-tools/commit/182c5534905205796b42e9f2227d6376e06b1a23][changed]] to make gcc the
+default compiler on hipster. The [[https://github.com/herzen/spec-files-extra/tree/hipster/include/mapping.yaml][current mapping file]] defines mappings for
+three distributions: Oracle Solaris 11.3, OpenIndiana Hipster, and OmniOS.
 
+** Extensibility
+
+The YAML language was designed so that the data structures it expresses
+correspond closely to basic data types in languages such as Perl and Haskell
+(numbers, strings, arrays, and [[https://en.wikipedia.org/wiki/Associative_array][associative arrays]]). This means that writing
+scripts to expand the database contained in the mapping file is very easy. A
+script to add a distribution to the mapping would probably comprise only about
+ten lines.
 
 * How these two enhancements work together
 
 If a distribution provides a package which SFE has a spec for, one can specify
 this in mapping.yaml, so that when a spec requires this package, pkgtool will
 install the distribution-provided package automatically, instead of building the
-packeg from the SFE spec.
-
-* Current state of the project
-
-Typing ~pkgtool build --install --autodeps encumbered SFEmpv.spec~ will build
-mpv and install its depedencies, or build SFE packages to satisfy dependencies
-(ffmpeg and x264).
+package from the SFE spec.

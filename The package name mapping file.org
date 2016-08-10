@@ -1,11 +1,13 @@
-YAML syntax is described at the [[http://www.yaml.org/spec/1.2/spec.html][official YAML Web site]]. Wikipedia also has a
-[[https://en.wikipedia.org/wiki/YAML][useful article]].
+The package name mapping file is written in YAML. YAML syntax is described at
+the [[http://www.yaml.org/spec/1.2/spec.html][official YAML Web site]]. Wikipedia also has a [[https://en.wikipedia.org/wiki/YAML][useful article]]. The file is
+easily maintained directly simply by editing it. How the initial mapping file
+was created is described [[https://github.com/herzen/spec-files-extra/wiki/Migrating-a-spec-repository-to-use-the-pkgnmmap-facility][here]].
 
-The mapping.yaml file consists of four sections or documents in yaml parlance.
+The ~mapping.yaml~ file consists of four sections or documents in yaml parlance.
 The first two sections are arrays of strings and specify the names of the
 distributions for which mappings are provided and regexes which pkgbuild uses to
 determine which distribution it is running on. (The regexs are matched against
-`uname -v`.)
+~`uname -v`~.)
 
 #+BEGIN_SRC yaml
 --- # Distributions
@@ -20,7 +22,7 @@ determine which distribution it is running on. (The regexs are matched against
 
 The third section is an associative array (mapping in yaml terminology) of
 pkgbuild macro definitions, which differ across distributions and are specified
-as arrays (sequences).. These are equivalent to using ~%define <macroname>~
+as arrays (sequences). These are equivalent to using ~%define <macroname>~
 inside a spec file. For each macro name, an array of the length of the number of
 distributions defined in the yaml file is given. For example:
 
@@ -32,7 +34,7 @@ omnios:    [0, 0, 1]
 
 The fourth and final section comprises the bulk of the yaml file and contains
 the actual package name mappings. Each package name that is provided in a spec
-file as an argument to a ~Requires:~ or a ~BuildRequires~ tag is used as a key
+file as an argument to a ~Requires~ or a ~BuildRequires~ tag is used as a key
 in the mapping (hash to use the Perl term) specified in this document. The
 corresponding values can be either a string or an array of strings. If the value
 is a string, than the same result for a given package name macro is used across
@@ -55,5 +57,3 @@ once pkgbuild has looked up a package name macro, it does not check to see
 whether the result is also defined in the package name mapping, even though that
 would be easy to implement. This is to make the meaning of the package name
 macros defined in the mapping file straightforward.
-
-

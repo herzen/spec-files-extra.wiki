@@ -1,0 +1,2 @@
+This wiki documents the ~sfe~ branch of pkgbuild, which is used to build specs
+in the ~hipster~ branch of the Spec Files Extra repository.
