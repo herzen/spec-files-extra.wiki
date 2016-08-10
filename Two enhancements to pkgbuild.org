@@ -5,7 +5,7 @@ enhancements to the latest official release of pkgbuild.
 2. Distribution-specific packages which satisfy dependencies specified in spec
    files are declared in one easily maintained file written in [[https://en.wikipedia.org/wiki/YAML][YAML]].
 
-* Automatically installing IPS packages
+* Automatically install IPS packages
 
 A package build system not being able to automatically install dependencies
 should be viewed as a bug. This is especially the case if the build system

@@ -13,13 +13,15 @@ which represents this information in a transparent and easily maintainable
 form; (4) remove ~%pnm_requires_<name>~ and ~%pnm_buildrequires_<name>~ from all
 specs in the repositiory, just keeping ~<name>~.
 
+The scripts described here can be found in the [[https://github.com/herzen/sfe-tools/tree/master/scripts][sfe-tools repository]].
+
 * Scripts
   - get-pn-symbols.pl :: Get list of all package name macros referred to by
        (Build)Requires in all SFE specs, removing the leading
        "pnm_buildrequires_" from the symbols.
-  - wrap-pkg-names.pl :: make list of package name macros suitable for use by
+  - wrap-pkg-names.pl :: Make list of package name macros suitable for use by
        print-pnm-values.pl.
-  - print-pnm-values.pl :: Prints a list of the values that the arguments given
+  - print-pnm-values.pl :: Print a list of the values that the arguments given
        to (Build)Requires in spec files evaluate to (calls internal code in
        spectool.pl; does not do any parsing itself).
   - print-csv-mapping.pl :: Read files, each containing package names for a
