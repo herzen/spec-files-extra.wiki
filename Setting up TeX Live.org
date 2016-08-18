@@ -1,0 +1,25 @@
+~text/texlive~ and ~text/texlive/texmf~ install TeX Live files using the
+directory structure used by distributions, as opposed to the standard directory
+structure used if one does an installation using the TeX Live installer as
+described [[https://www.tug.org/texlive/doc/texlive-en/texlive-en.html][here]]. ~text/texlive/texmf~ contains a tarball that goes in
+~/usr/share/texmf-dist~, while ~text/texlive~ contains executables and other
+architecture-specific files that go in the standard system locations such as
+~/usr/bin~.
+
+After installing ~texlive~ and ~texlive/texmf~, run ~texconfig-sys init~. This
+will take some time. Your TeX installation is then ready for use. The paths in
+which various types of files are looked for are specified in the runtime path
+configuration file for kpathsea, ~/usr/share/texmf-dist/web2c/texmf.cnf~.
+
+If you have your own fonts, these should go in ~/usr/local/share/texmf/fonts~.
+This directory should contain the directories ~map source tfm type1 vf~. A file
+ with the extension ~map~, e.g. ~myfonts.map~, listing your fonts should go in 
+~/usr/local/share/texmf/fonts/map~. After you have created that file, run
+
+#+BEGIN_SRC bash
+updmap-sys --enable Map=myfonts.map
+#+END_SRC
+
+to let TeX Live know about your local fonts.
+
+For further information, please see the [[http://tug.org/texlive/doc.html][TeX Live documentation]].
