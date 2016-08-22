@@ -24,12 +24,14 @@ The third section is an associative array (mapping in yaml terminology) of
 pkgbuild macro definitions, which differ across distributions and are specified
 as arrays (sequences). These are equivalent to using ~%define <macroname>~
 inside a spec file. For each macro name, an array of the length of the number of
-distributions defined in the yaml file is given. For example:
+distributions defined in the yaml file is given. If the value of the macro is
+the same across all distributions, it can be specified as a scalar. For example:
 
 #+BEGIN_SRC yaml
 solaris11: [1, 0, 0]
 oihipster: [0, 1, 0]
 omnios:    [0, 0, 1]
+os2nnn:    1
 #+END_SRC
 
 The fourth and final section comprises the bulk of the yaml file and contains
