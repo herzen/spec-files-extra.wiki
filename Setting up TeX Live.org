@@ -1,4 +1,4 @@
-~text/texlive~ and ~text/texlive/texmf~ install TeX Live files using the
+The packages ~text/texlive~ and ~text/texlive/texmf~ install TeX Live files using the
 directory structure used by distributions, as opposed to the standard directory
 structure used if one does an installation using the TeX Live installer as
 described [[https://www.tug.org/texlive/doc/texlive-en/texlive-en.html][here]]. ~text/texlive/texmf~ contains a tarball that goes in

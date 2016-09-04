@@ -30,7 +30,7 @@ The scripts described here can be found in the [[https://github.com/herzen/sfe-t
   - create-yaml-file.pl :: Create yaml file used by pkgbuild from a csv file
        containing mappings from package name macros to actual packages
        specific to a given distribution.
-  - mod-pnms-in-specs.pl :: Modify specs to use the package name map facility.
+  - mod-pnms-in-specs.pl :: Modify specs to use the package name mapping facility.
 
 * Procedure
   1. Run ~get-pn-symbols.pl~ to get a file containing a list of all package name

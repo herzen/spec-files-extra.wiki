@@ -39,7 +39,7 @@ the actual package name mappings. Each package name that is provided in a spec
 file as an argument to a ~Requires~ or a ~BuildRequires~ tag is used as a key
 in the mapping (hash to use the Perl term) specified in this document. The
 corresponding values can be either a string or an array of strings. If the value
-is a string, than the same result for a given package name macro is used across
+is a string, then the same result for a given package name macro is used across
 all distributions. For example:
 
 #+BEGIN_SRC yaml
